@@ -34,7 +34,7 @@ export const adminNavigation: NavItem[] = [
   { name: 'Games', path: '/games', icon: Gamepad2, permission: 'games' },
   { name: 'Jobs', path: '/jobs', icon: Briefcase, permission: 'jobs' },
   { name: 'Promo Codes', path: '/promo-codes', icon: Ticket, permission: 'promo_codes' },
-  { name: 'Homepage Content', path: '/homepage', icon: Home, permission: 'homepage' },
+  { name: 'Homepage', path: '/homepage', icon: Home, permission: 'homepage' },
   { name: 'Reports', path: '/reports', icon: FileText, permission: 'reports' },
   { name: 'Settings', path: '/settings', icon: Settings, permission: 'settings' },
 ];

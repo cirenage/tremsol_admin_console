@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LogOut, LayoutDashboard } from "lucide-react"
+import { LogOut } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/hooks/use-auth"
 import { auth } from "@/firebase"
@@ -33,8 +33,17 @@ export function AdminSidebar() {
     await signOut(auth)
   }
 
-  // Filter navigation items based on user permissions
-  const filteredNav = adminNavigation.filter(item => hasPermission(item.permission))
+  // Ensure items are shown for admin/superadmin users
+  // If no allowedMenus, show everything by default for admins
+  const filteredNav = adminNavigation.filter(item => {
+    if (profile?.role === 'admin' || profile?.role === 'superadmin') {
+      if (!profile.allowedMenus || profile.allowedMenus.length === 0) {
+        return true;
+      }
+      return profile.allowedMenus.includes(item.permission);
+    }
+    return hasPermission(item.permission);
+  });
 
   return (
     <Sidebar collapsible="icon" className="border-r border-slate-200">
