@@ -1,7 +1,7 @@
-
 "use client"
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { 
   Users, 
   Package, 
@@ -14,7 +14,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getDocuments } from '@/firebase/services';
 import { limit, orderBy, where } from 'firebase/firestore';
-import { Product, Order, UserProfile } from '@/types';
+import { Product, Order } from '@/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';

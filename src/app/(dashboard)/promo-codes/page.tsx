@@ -1,8 +1,7 @@
-
 "use client"
 import React from 'react';
 import { Ticket } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 
 export default function PromoCodesPage() {
   return (
