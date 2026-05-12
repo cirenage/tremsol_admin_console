@@ -78,11 +78,9 @@ export default function UsersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">User Management</h1>
-          <p className="text-muted-foreground mt-1">Control access, roles and verify customer activity.</p>
-        </div>
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">User Management</h1>
+        <p className="text-muted-foreground mt-1">Control access, roles and verify customer activity.</p>
       </div>
 
       <Card className="border-none shadow-sm ring-1 ring-slate-200">
@@ -106,8 +104,6 @@ export default function UsersPage() {
                   <TableHead>Profile</TableHead>
                   <TableHead>Contact</TableHead>
                   <TableHead>Role</TableHead>
-                  <TableHead>Location</TableHead>
-                  <TableHead>Last Online</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
@@ -116,18 +112,16 @@ export default function UsersPage() {
                 {loading ? (
                   [...Array(5)].map((_, i) => (
                     <TableRow key={i}>
-                      <TableCell><div className="flex items-center gap-2"><Skeleton className="h-10 w-10 rounded-full" /><Skeleton className="h-4 w-24" /></div></TableCell>
+                      <TableCell><Skeleton className="h-10 w-32" /></TableCell>
                       <TableCell><Skeleton className="h-4 w-40" /></TableCell>
                       <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-                      <TableCell><Skeleton className="h-4 w-24" /></TableCell>
-                      <TableCell><Skeleton className="h-4 w-20" /></TableCell>
-                      <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
-                      <TableCell><Skeleton className="h-8 w-8 rounded-full ml-auto" /></TableCell>
+                      <TableCell><Skeleton className="h-6 w-16" /></TableCell>
+                      <TableCell><Skeleton className="h-8 w-8 ml-auto" /></TableCell>
                     </TableRow>
                   ))
                 ) : filteredUsers.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
+                    <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
                       No users found.
                     </TableCell>
                   </TableRow>
@@ -151,22 +145,10 @@ export default function UsersPage() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-1.5">
-                          <Shield className={cn("h-4 w-4", user.role === 'admin' ? "text-primary" : "text-slate-400")} />
-                          <span className="text-xs font-semibold uppercase tracking-wider">{user.role}</span>
-                        </div>
+                        <Badge variant="outline" className="capitalize">{user.role}</Badge>
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-1 text-slate-600">
-                          <Globe className="h-3.5 w-3.5" />
-                          <span className="text-sm">{user.country || 'N/A'}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-slate-500 text-xs">
-                        {user.lastOnline ? format(user.lastOnline.toDate(), 'MMM d, yyyy') : 'Never'}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant={user.active !== false ? 'default' : 'destructive'} className={user.active !== false ? 'bg-green-100 text-green-700 hover:bg-green-100 border-none' : ''}>
+                        <Badge variant={user.active !== false ? 'default' : 'destructive'}>
                           {user.active !== false ? 'Active' : 'Disabled'}
                         </Badge>
                       </TableCell>
@@ -178,18 +160,9 @@ export default function UsersPage() {
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-56">
-                            <DropdownMenuLabel>Account Actions</DropdownMenuLabel>
-                            <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => toggleUserStatus(user.id, user.active !== false)}>
                               {user.active !== false ? <XCircle className="mr-2 h-4 w-4 text-destructive" /> : <CheckCircle2 className="mr-2 h-4 w-4 text-green-600" />}
                               {user.active !== false ? 'Disable User' : 'Enable User'}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem>
-                              <Shield className="mr-2 h-4 w-4" /> Manage Permissions
-                            </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem className="text-destructive">
-                              Delete Account
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>

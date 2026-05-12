@@ -9,7 +9,6 @@ import {
   MoreHorizontal, 
   Edit, 
   Trash2, 
-  Eye, 
   Package,
   Image as ImageIcon
 } from 'lucide-react';
@@ -118,11 +117,6 @@ export default function ProductsPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            <div className="flex gap-2">
-              <Button variant="outline" className="gap-2">
-                <Filter className="h-4 w-4" /> Filters
-              </Button>
-            </div>
           </div>
 
           <div className="rounded-md border">
@@ -141,12 +135,12 @@ export default function ProductsPage() {
                 {loading ? (
                   [...Array(5)].map((_, i) => (
                     <TableRow key={i}>
-                      <TableCell><div className="h-10 w-10 bg-slate-100 animate-pulse rounded" /></TableCell>
-                      <TableCell><div className="h-4 w-40 bg-slate-100 animate-pulse rounded" /></TableCell>
-                      <TableCell><div className="h-4 w-24 bg-slate-100 animate-pulse rounded" /></TableCell>
-                      <TableCell><div className="h-4 w-16 bg-slate-100 animate-pulse rounded ml-auto" /></TableCell>
-                      <TableCell><div className="h-6 w-20 bg-slate-100 animate-pulse rounded" /></TableCell>
-                      <TableCell><div className="h-8 w-8 bg-slate-100 animate-pulse rounded ml-auto" /></TableCell>
+                      <TableCell><Skeleton className="h-10 w-10 rounded" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-40" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-24" /></TableCell>
+                      <TableCell><Skeleton className="h-4 w-16 ml-auto" /></TableCell>
+                      <TableCell><Skeleton className="h-6 w-20" /></TableCell>
+                      <TableCell><Skeleton className="h-8 w-8 ml-auto" /></TableCell>
                     </TableRow>
                   ))
                 ) : filteredProducts.length === 0 ? (

@@ -94,41 +94,6 @@ export default function OrdersPage() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="border-none shadow-sm ring-1 ring-slate-200">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase">Total Orders</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{orders.length}</div>
-          </CardContent>
-        </Card>
-        <Card className="border-none shadow-sm ring-1 ring-slate-200">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase">Revenue</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">${orders.reduce((acc, o) => acc + (o.totalAmount || 0), 0).toLocaleString()}</div>
-          </CardContent>
-        </Card>
-        <Card className="border-none shadow-sm ring-1 ring-slate-200">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase">Avg. Ticket</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">${(orders.length ? orders.reduce((acc, o) => acc + (o.totalAmount || 0), 0) / orders.length : 0).toFixed(2)}</div>
-          </CardContent>
-        </Card>
-        <Card className="border-none shadow-sm ring-1 ring-slate-200">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase">Pending</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-destructive">{orders.filter(o => o.status === 'pending').length}</div>
-          </CardContent>
-        </Card>
-      </div>
-
       <Card className="border-none shadow-sm ring-1 ring-slate-200 overflow-hidden">
         <div className="p-4 border-b bg-slate-50/50">
           <Tabs defaultValue="all" className="w-full" onValueChange={setStatusFilter}>
@@ -152,9 +117,6 @@ export default function OrdersPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            <Button variant="outline" className="gap-2 border-slate-200">
-              <Filter className="h-4 w-4" /> More Filters
-            </Button>
           </div>
 
           <Table>
@@ -165,7 +127,6 @@ export default function OrdersPage() {
                 <TableHead className="font-semibold">Method</TableHead>
                 <TableHead className="font-semibold text-right">Amount</TableHead>
                 <TableHead className="font-semibold">Status</TableHead>
-                <TableHead className="font-semibold">Payment</TableHead>
                 <TableHead className="font-semibold">Date</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
@@ -174,14 +135,14 @@ export default function OrdersPage() {
               {loading ? (
                 [...Array(5)].map((_, i) => (
                   <TableRow key={i}>
-                    {[...Array(8)].map((_, j) => (
+                    {[...Array(7)].map((_, j) => (
                       <TableCell key={j}><Skeleton className="h-4 w-full" /></TableCell>
                     ))}
                   </TableRow>
                 ))
               ) : filteredOrders.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={8} className="h-32 text-center text-muted-foreground">
+                  <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
                     No orders matching your criteria.
                   </TableCell>
                 </TableRow>
@@ -191,7 +152,7 @@ export default function OrdersPage() {
                     <TableCell className="font-mono text-xs font-bold text-primary">#{order.id.slice(0, 8)}</TableCell>
                     <TableCell>
                       <div className="flex flex-col">
-                        <span className="font-medium">{order.customerName}</span>
+                        <span className="font-medium text-sm">{order.customerName}</span>
                         <span className="text-xs text-muted-foreground">{order.customerEmail}</span>
                       </div>
                     </TableCell>
@@ -204,13 +165,8 @@ export default function OrdersPage() {
                       ${order.totalAmount?.toLocaleString()}
                     </TableCell>
                     <TableCell>{getStatusBadge(order.status)}</TableCell>
-                    <TableCell>
-                      <Badge variant={order.paymentConfirmed ? 'default' : 'outline'} className={order.paymentConfirmed ? 'bg-green-600 text-white border-none' : ''}>
-                        {order.paymentConfirmed ? 'Confirmed' : 'Pending'}
-                      </Badge>
-                    </TableCell>
                     <TableCell className="text-muted-foreground text-xs">
-                      {order.createdAt ? format(order.createdAt.toDate(), 'MMM d, yyyy HH:mm') : 'N/A'}
+                      {order.createdAt ? format(order.createdAt.toDate(), 'MMM d, yyyy') : 'N/A'}
                     </TableCell>
                     <TableCell className="text-right">
                       <Button variant="ghost" size="icon" className="h-8 w-8 text-primary">
