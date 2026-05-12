@@ -1,18 +1,19 @@
+
 import {
   LayoutDashboard,
   Package,
+  PlusCircle,
+  Layers,
   ShoppingCart,
   Users,
-  FileText,
-  Settings,
   Shirt,
   Film,
   Gamepad2,
   Briefcase,
   Ticket,
-  Layers,
   Home,
-  PlusCircle
+  FileText,
+  Settings
 } from 'lucide-react';
 
 export interface NavItem {

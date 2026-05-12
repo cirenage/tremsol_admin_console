@@ -1,4 +1,6 @@
+
 "use client"
+
 import React from 'react';
 import { Layers } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -15,8 +17,8 @@ export default function CategoriesPage() {
           <div className="p-4 bg-slate-100 rounded-full">
             <Layers className="h-10 w-10 text-slate-400" />
           </div>
-          <h2 className="text-xl font-bold text-slate-900">Category Management Coming Soon</h2>
-          <p className="text-slate-500 max-w-md">We are currently building the category management interface. Check back soon for updates.</p>
+          <h2 className="text-xl font-bold text-slate-900">Category Management</h2>
+          <p className="text-slate-500 max-w-md">The category management interface is coming soon. You can categorize products when creating or editing them.</p>
         </CardContent>
       </Card>
     </div>

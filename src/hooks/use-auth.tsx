@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
@@ -50,13 +51,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const hasPermission = (menu: string) => {
     if (!profile) return false;
     
-    // Superadmin has absolute access
-    if (profile.role === 'admin' || profile.role === 'staff') {
-       // Only block if allowedMenus is defined AND doesn't contain the menu.
-       // If allowedMenus is missing or empty, permit all for admin/staff.
+    // Superadmin has absolute access (not in backend.json but good practice)
+    if (profile.role === 'admin' || profile.role === 'staff' || (profile.role as string) === 'superadmin') {
+       // If allowedMenus is missing, null, or empty, show ALL menus by default for admin/staff
        if (!profile.allowedMenus || profile.allowedMenus.length === 0) {
          return true;
        }
+       // Otherwise, restrict to specified menus
        return profile.allowedMenus.includes(menu);
     }
     

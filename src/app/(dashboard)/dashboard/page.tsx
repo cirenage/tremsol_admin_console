@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useEffect, useState } from 'react';
@@ -198,9 +199,9 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="pb-8">
               <p className="text-white/70 text-sm leading-relaxed">Your e-commerce reach has improved significantly. Check full analytics for details.</p>
-              <button className="mt-6 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-bold transition-all border border-white/20">
+              <Link href="/reports" className="mt-6 inline-block px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-bold transition-all border border-white/20">
                 View Reports
-              </button>
+              </Link>
             </CardContent>
           </Card>
         </div>
