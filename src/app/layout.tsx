@@ -3,6 +3,7 @@ import './globals.css';
 import { AuthProvider } from '@/hooks/use-auth';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { LayoutShell } from '@/components/layout/layout-shell';
 
 export const metadata: Metadata = {
   title: 'Agape Admin Console',
@@ -24,7 +25,9 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background min-h-screen">
         <FirebaseClientProvider>
           <AuthProvider>
-            {children}
+            <LayoutShell>
+              {children}
+            </LayoutShell>
             <Toaster />
           </AuthProvider>
         </FirebaseClientProvider>

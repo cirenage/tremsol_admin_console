@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from 'react';
@@ -9,8 +10,7 @@ import {
   Upload, 
   X, 
   Loader2,
-  Image as ImageIcon,
-  CheckCircle
+  Image as ImageIcon
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -90,7 +90,6 @@ export default function NewProductPage() {
       let mainImageUrl = '';
       const allImageUrls: string[] = [];
 
-      // Upload images
       for (let i = 0; i < files.length; i++) {
         const url = await uploadFile(`PRODUCTS/${Date.now()}_${files[i].name}`, files[i]);
         if (i === 0) mainImageUrl = url;
@@ -103,8 +102,6 @@ export default function NewProductPage() {
         productsellingprice: parseFloat(formData.productsellingprice),
         image: mainImageUrl,
         images: allImageUrls,
-        createdAt: new Date(),
-        updatedAt: new Date(),
       });
 
       toast({ title: 'Success', description: 'Product created successfully.' });
@@ -150,14 +147,14 @@ export default function NewProductPage() {
                   id="productname" 
                   placeholder="e.g. Premium Wireless Headphones" 
                   value={formData.productname}
-                  onChange={e => setFormData({ ...prev => ({ ...prev, productname: e.target.value }) })}
+                  onChange={e => setFormData(prev => ({ ...prev, productname: e.target.value }))}
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="category">Category</Label>
-                  <Select onValueChange={v => setFormData({ ...formData, productcategory: v })}>
+                  <Select onValueChange={v => setFormData(prev => ({ ...prev, productcategory: v }))}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select category" />
                     </SelectTrigger>
@@ -175,7 +172,7 @@ export default function NewProductPage() {
                     id="subcat" 
                     placeholder="e.g. Audio" 
                     value={formData.productsubcat}
-                    onChange={e => setFormData({ ...formData, productsubcat: e.target.value })}
+                    onChange={e => setFormData(prev => ({ ...prev, productsubcat: e.target.value }))}
                   />
                 </div>
               </div>
@@ -186,6 +183,7 @@ export default function NewProductPage() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
+                    type="button"
                     className="h-8 text-primary gap-1"
                     onClick={handleGenerateAI}
                     disabled={aiLoading}
@@ -199,7 +197,7 @@ export default function NewProductPage() {
                   placeholder="Tell customers about your product..." 
                   className="min-h-[150px]"
                   value={formData.productdescription}
-                  onChange={e => setFormData({ ...formData, productdescription: e.target.value })}
+                  onChange={e => setFormData(prev => ({ ...prev, productdescription: e.target.value }))}
                 />
               </div>
             </CardContent>
@@ -216,6 +214,7 @@ export default function NewProductPage() {
                   <div key={idx} className="relative aspect-square rounded-lg border overflow-hidden group">
                     <Image src={preview} alt="preview" fill className="object-cover" />
                     <button 
+                      type="button"
                       onClick={() => removeFile(idx)}
                       className="absolute top-1 right-1 h-6 w-6 rounded-full bg-destructive text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                     >
@@ -249,7 +248,7 @@ export default function NewProductPage() {
                   type="number" 
                   placeholder="0.00" 
                   value={formData.productprice}
-                  onChange={e => setFormData({ ...formData, productprice: e.target.value })}
+                  onChange={e => setFormData(prev => ({ ...prev, productprice: e.target.value }))}
                 />
               </div>
               <div className="space-y-2">
@@ -259,7 +258,7 @@ export default function NewProductPage() {
                   type="number" 
                   placeholder="0.00" 
                   value={formData.productsellingprice}
-                  onChange={e => setFormData({ ...formData, productsellingprice: e.target.value })}
+                  onChange={e => setFormData(prev => ({ ...prev, productsellingprice: e.target.value }))}
                 />
               </div>
             </CardContent>
@@ -277,7 +276,7 @@ export default function NewProductPage() {
                 </div>
                 <Switch 
                   checked={formData.isPublish}
-                  onCheckedChange={v => setFormData({ ...formData, isPublish: v })}
+                  onCheckedChange={v => setFormData(prev => ({ ...prev, isPublish: v }))}
                 />
               </div>
             </CardContent>

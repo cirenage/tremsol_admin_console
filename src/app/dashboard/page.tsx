@@ -1,6 +1,8 @@
+
 "use client"
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { 
   Users, 
   Package, 
@@ -13,7 +15,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getDocuments } from '@/firebase/services';
 import { limit, orderBy, where } from 'firebase/firestore';
-import { Product, Order, UserProfile } from '@/types';
+import { Product, Order } from '@/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -81,31 +83,31 @@ export default function DashboardPage() {
     return (
       <div className="space-y-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-32 w-full" />)}
+          {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-xl" />)}
         </div>
-        <Skeleton className="h-[400px] w-full" />
+        <Skeleton className="h-[400px] w-full rounded-xl" />
       </div>
     );
   }
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard</h1>
-        <p className="text-muted-foreground mt-2">Welcome to your Agape Admin Console overview.</p>
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard Overview</h1>
+        <p className="text-muted-foreground">Welcome to Agape Admin Console.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {statCards.map((stat, i) => (
-          <Card key={i} className="border-none shadow-sm hover:shadow-md transition-shadow ring-1 ring-slate-200">
+          <Card key={i} className="border-none shadow-sm transition-all hover:shadow-md ring-1 ring-slate-200 bg-white">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
-                <div className={`p-2 rounded-lg ${stat.bg}`}>
+                <div className={`p-2.5 rounded-xl ${stat.bg} shadow-sm`}>
                   <stat.icon className={`h-5 w-5 ${stat.color}`} />
                 </div>
               </div>
               <div className="mt-4">
-                <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{stat.title}</p>
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{stat.title}</p>
                 <h3 className="text-2xl font-bold mt-1 text-slate-900">{stat.value}</h3>
               </div>
             </CardContent>
@@ -114,20 +116,20 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border-none shadow-sm ring-1 ring-slate-200">
-          <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50 pb-4">
-            <CardTitle className="text-lg font-bold">Recent Orders</CardTitle>
-            <Badge variant="outline" className="bg-white">Last 5 Orders</Badge>
+        <Card className="lg:col-span-2 border-none shadow-sm ring-1 ring-slate-200 bg-white overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/30 pb-4">
+            <CardTitle className="text-lg font-bold text-slate-800">Recent Activity</CardTitle>
+            <Badge variant="secondary" className="bg-white border text-xs">Latest 5 Orders</Badge>
           </CardHeader>
           <CardContent className="p-0">
             <Table>
               <TableHeader className="bg-slate-50/50">
                 <TableRow>
-                  <TableHead className="font-semibold">Order ID</TableHead>
-                  <TableHead className="font-semibold">Customer</TableHead>
-                  <TableHead className="font-semibold text-right">Amount</TableHead>
-                  <TableHead className="font-semibold">Status</TableHead>
-                  <TableHead className="font-semibold">Date</TableHead>
+                  <TableHead className="font-semibold text-slate-600">Order ID</TableHead>
+                  <TableHead className="font-semibold text-slate-600">Customer</TableHead>
+                  <TableHead className="font-semibold text-slate-600 text-right">Amount</TableHead>
+                  <TableHead className="font-semibold text-slate-600">Status</TableHead>
+                  <TableHead className="font-semibold text-slate-600">Date</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -139,14 +141,14 @@ export default function DashboardPage() {
                   </TableRow>
                 ) : (
                   recentOrders.map((order) => (
-                    <TableRow key={order.id} className="hover:bg-slate-50/80 transition-colors">
-                      <TableCell className="font-mono text-xs text-primary font-semibold">#{order.id.slice(0, 8)}</TableCell>
-                      <TableCell className="font-medium">{order.customerName}</TableCell>
-                      <TableCell className="text-right font-semibold">${order.totalAmount?.toLocaleString()}</TableCell>
+                    <TableRow key={order.id} className="hover:bg-slate-50/30 transition-colors">
+                      <TableCell className="font-mono text-xs text-primary font-bold">#{order.id.slice(0, 8)}</TableCell>
+                      <TableCell className="font-medium text-slate-700">{order.customerName}</TableCell>
+                      <TableCell className="text-right font-bold text-slate-900">${order.totalAmount?.toLocaleString()}</TableCell>
                       <TableCell>
                         <Badge 
                           variant={order.status === 'delivered' ? 'default' : order.status === 'pending' ? 'destructive' : 'secondary'}
-                          className="capitalize"
+                          className="capitalize px-2.5 py-0.5"
                         >
                           {order.status}
                         </Badge>
@@ -162,51 +164,43 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <div className="space-y-8">
-          <Card className="border-none shadow-sm ring-1 ring-slate-200">
-            <CardHeader className="border-b bg-slate-50/50">
-              <CardTitle className="text-lg font-bold">Quick Actions</CardTitle>
+        <div className="space-y-6">
+          <Card className="border-none shadow-sm ring-1 ring-slate-200 bg-white">
+            <CardHeader className="border-b bg-slate-50/30">
+              <CardTitle className="text-lg font-bold text-slate-800">Quick Tools</CardTitle>
             </CardHeader>
-            <CardContent className="p-4 space-y-2">
-              <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors text-left group">
+            <CardContent className="p-4 space-y-1">
+              <Link href="/products/new" className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-all text-left group">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-50 rounded-md group-hover:bg-blue-100 transition-colors">
+                  <div className="p-2 bg-blue-50 rounded-lg group-hover:bg-blue-100 transition-colors">
                     <Package className="h-4 w-4 text-blue-600" />
                   </div>
-                  <span className="text-sm font-medium">Add New Product</span>
+                  <span className="text-sm font-semibold text-slate-700">Add New Product</span>
                 </div>
-              </button>
-              <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors text-left group">
+              </Link>
+              <Link href="/orders" className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-all text-left group">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-orange-50 rounded-md group-hover:bg-orange-100 transition-colors">
-                    <AlertCircle className="h-4 w-4 text-orange-600" />
+                  <div className="p-2 bg-orange-50 rounded-lg group-hover:bg-orange-100 transition-colors">
+                    <ShoppingCart className="h-4 w-4 text-orange-600" />
                   </div>
-                  <span className="text-sm font-medium">Pending Approvals</span>
+                  <span className="text-sm font-semibold text-slate-700">Manage Orders</span>
                 </div>
-                <Badge variant="destructive" className="h-5 px-1.5">{stats.pendingOrders}</Badge>
-              </button>
-              <button className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-slate-50 transition-colors text-left group">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-purple-50 rounded-md group-hover:bg-purple-100 transition-colors">
-                    <Users className="h-4 w-4 text-purple-600" />
-                  </div>
-                  <span className="text-sm font-medium">View User Reports</span>
-                </div>
-              </button>
+                <Badge variant="destructive" className="h-5 px-2">{stats.pendingOrders}</Badge>
+              </Link>
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-sm ring-1 ring-slate-200 bg-primary text-white overflow-hidden relative">
-            <div className="absolute top-0 right-0 p-4 opacity-10">
-              <TrendingUp size={120} />
+          <Card className="border-none shadow-sm ring-1 ring-slate-200 bg-primary text-white overflow-hidden relative group cursor-pointer">
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+              <TrendingUp size={140} />
             </div>
             <CardHeader>
-              <CardTitle className="text-lg font-bold text-white/90">Agape Growth</CardTitle>
+              <CardTitle className="text-lg font-bold text-white/90">Market Trends</CardTitle>
             </CardHeader>
             <CardContent className="pb-8">
-              <p className="text-white/70 text-sm">Your store's reach has increased by 12% this week compared to last month.</p>
-              <button className="mt-6 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-semibold transition-colors">
-                View Detailed Analytics
+              <p className="text-white/70 text-sm leading-relaxed">Your e-commerce reach has improved significantly. Check full analytics for details.</p>
+              <button className="mt-6 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-bold transition-all border border-white/20">
+                View Reports
               </button>
             </CardContent>
           </Card>

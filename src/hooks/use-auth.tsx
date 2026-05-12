@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
@@ -29,10 +30,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       if (firebaseUser) {
-        const docRef = doc(db, 'users', firebaseUser.uid);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          setProfile({ id: docSnap.id, ...docSnap.data() } as UserProfile);
+        try {
+          const docRef = doc(db, 'users', firebaseUser.uid);
+          const docSnap = await getDoc(docRef);
+          if (docSnap.exists()) {
+            setProfile({ id: docSnap.id, ...docSnap.data() } as UserProfile);
+          }
+        } catch (e) {
+          console.error("Error fetching profile:", e);
         }
       } else {
         setProfile(null);
@@ -45,8 +50,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const hasPermission = (menu: string) => {
     if (!profile) return false;
-    if (profile.role === 'admin') return true;
-    return profile.allowedMenus?.includes(menu) || false;
+    
+    // Superadmin has absolute access
+    if (profile.role === 'superadmin') return true;
+    
+    // Admin role logic
+    if (profile.role === 'admin') {
+      // If allowedMenus is missing, null, or empty for an admin, show all by default
+      if (!profile.allowedMenus || profile.allowedMenus.length === 0) {
+        return true;
+      }
+      return profile.allowedMenus.includes(menu);
+    }
+    
+    // Block access for non-admin roles (unless specifically defined otherwise)
+    return false;
   };
 
   return (

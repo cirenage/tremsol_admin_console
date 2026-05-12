@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect } from 'react';
@@ -11,6 +12,7 @@ export default function Home() {
   useEffect(() => {
     if (!loading) {
       if (user) {
+        // Redirect to dashboard explicitly
         router.push('/dashboard');
       } else {
         router.push('/login');
