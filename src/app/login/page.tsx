@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from 'react';
@@ -27,7 +28,7 @@ export default function LoginPage() {
         title: "Welcome back",
         description: "Successfully signed in to Agape Admin Console.",
       });
-      router.push('/dashboard');
+      router.push('/');
     } catch (error: any) {
       toast({
         variant: "destructive",
