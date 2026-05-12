@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useEffect, useState } from 'react';
@@ -43,7 +42,8 @@ export default function DashboardPage() {
           getDocuments('ordersitems', [where('status', '==', 'pending')]),
         ]);
 
-        const published = (products as Product[]).filter(p => p.isPublish).length;
+        const productsTyped = products as Product[];
+        const published = productsTyped.filter(p => p.isPublish).length;
 
         setStats({
           totalUsers: users.length,
@@ -94,7 +94,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-1">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard Overview</h1>
-        <p className="text-muted-foreground">Welcome to Agape Admin Console.</p>
+        <p className="text-muted-foreground">Monitor your commerce ecosystem at a glance.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
@@ -198,7 +198,7 @@ export default function DashboardPage() {
               <CardTitle className="text-lg font-bold text-white/90">Market Trends</CardTitle>
             </CardHeader>
             <CardContent className="pb-8">
-              <p className="text-white/70 text-sm leading-relaxed">Your e-commerce reach has improved significantly. Check full analytics for details.</p>
+              <p className="text-white/70 text-sm leading-relaxed">Your business analytics are trending upwards. Check full reports for growth metrics.</p>
               <Link href="/reports" className="mt-6 inline-block px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-bold transition-all border border-white/20">
                 View Reports
               </Link>

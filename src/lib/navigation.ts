@@ -1,4 +1,3 @@
-
 import {
   LayoutDashboard,
   Package,
@@ -24,7 +23,7 @@ export interface NavItem {
 }
 
 export const adminNavigation: NavItem[] = [
-  { name: 'Dashboard', path: '/', icon: LayoutDashboard, permission: 'dashboard' },
+  { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, permission: 'dashboard' },
   { name: 'Products', path: '/products', icon: Package, permission: 'products' },
   { name: 'Add Product', path: '/products/new', icon: PlusCircle, permission: 'products' },
   { name: 'Categories', path: '/categories', icon: Layers, permission: 'categories' },
