@@ -98,7 +98,7 @@ export default function ProductsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Products</h1>
-          <p className="text-muted-foreground mt-1">Manage your catalog of items available for Agape.</p>
+          <p className="text-muted-foreground mt-1">Manage your catalog of items available in the ecosystem.</p>
         </div>
         <Button onClick={() => router.push('/products/new')} className="gap-2">
           <Plus className="h-4 w-4" /> Add New Product

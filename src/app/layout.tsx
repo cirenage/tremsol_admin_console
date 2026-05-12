@@ -5,8 +5,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'Agape Admin Console',
-  description: 'Tremsol Backend / Agape Admin Console',
+  title: 'Tremsol Admin Console',
+  description: 'Tremsol Backend / Admin Management Console',
 };
 
 export default function RootLayout({

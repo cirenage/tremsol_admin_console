@@ -57,7 +57,7 @@ export default function ReportsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Reports & Analytics</h1>
-          <p className="text-muted-foreground mt-1">Export data and gain insights into the Agape ecosystem.</p>
+          <p className="text-muted-foreground mt-1">Export data and gain insights into the Tremsol ecosystem.</p>
         </div>
         
         <div className="flex items-center gap-2">

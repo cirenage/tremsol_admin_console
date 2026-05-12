@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from 'react';
@@ -26,7 +25,7 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, email, password);
       toast({
         title: "Welcome back",
-        description: "Successfully signed in to Agape Admin Console.",
+        description: "Successfully signed in to Tremsol Admin Console.",
       });
       router.push('/');
     } catch (error: any) {
@@ -45,10 +44,10 @@ export default function LoginPage() {
       <Card className="w-full max-w-md border-none shadow-xl ring-1 ring-slate-200">
         <CardHeader className="space-y-2 text-center pb-8 pt-8">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary shadow-lg shadow-primary/20">
-            <span className="text-2xl font-bold text-white">A</span>
+            <span className="text-2xl font-bold text-white">T</span>
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight mt-4">Tremsol Backend</CardTitle>
-          <CardDescription>Agape Admin Console Access Control</CardDescription>
+          <CardDescription>Admin Console Access Control</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-5">

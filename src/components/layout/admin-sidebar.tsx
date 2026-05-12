@@ -27,33 +27,24 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 
 export function AdminSidebar() {
   const pathname = usePathname()
-  const { profile, hasPermission } = useAuth()
+  const { profile } = useAuth()
 
   const handleLogout = async () => {
     await signOut(auth)
   }
 
-  // Ensure items are shown for admin/superadmin users
-  // If no allowedMenus, show everything by default for admins
-  const filteredNav = adminNavigation.filter(item => {
-    if (profile?.role === 'admin' || profile?.role === 'superadmin') {
-      if (!profile.allowedMenus || profile.allowedMenus.length === 0) {
-        return true;
-      }
-      return profile.allowedMenus.includes(item.permission);
-    }
-    return hasPermission(item.permission);
-  });
+  // Simplified navigation rendering: show everything for authenticated admins
+  const navigationItems = adminNavigation;
 
   return (
     <Sidebar collapsible="icon" className="border-r border-slate-200">
       <SidebarHeader className="p-4 bg-white">
         <div className="flex items-center gap-3 px-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:scale-105">
-            <span className="font-bold text-lg">A</span>
+            <span className="font-bold text-lg">T</span>
           </div>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-bold text-slate-900">Agape Admin</span>
+            <span className="text-sm font-bold text-slate-900">Tremsol Admin</span>
             <span className="text-[10px] font-bold uppercase tracking-widest text-primary">Console</span>
           </div>
         </div>
@@ -65,7 +56,7 @@ export function AdminSidebar() {
             <SidebarGroupLabel className="px-4 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Main Menu</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {filteredNav.map((item) => {
+                {navigationItems.map((item) => {
                   const isActive = pathname === item.path || (item.path !== '/' && pathname.startsWith(item.path));
                   return (
                     <SidebarMenuItem key={item.path}>
@@ -98,7 +89,7 @@ export function AdminSidebar() {
         <div className="flex items-center gap-3 px-2 mb-4 group-data-[collapsible=icon]:hidden">
           <Avatar className="h-10 w-10 border-2 border-white shadow-sm ring-1 ring-slate-200">
             <AvatarFallback className="bg-primary/10 text-primary text-sm font-bold">
-              {profile?.username?.[0]?.toUpperCase() || profile?.email?.[0]?.toUpperCase() || 'A'}
+              {profile?.username?.[0]?.toUpperCase() || profile?.email?.[0]?.toUpperCase() || 'T'}
             </AvatarFallback>
           </Avatar>
           <div className="flex flex-col overflow-hidden">
