@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about administrative and staff users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "username": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "admin",
+            "staff",
+            "user"
+          ]
+        },
+        "country": {
+          "type": "string"
+        },
+        "lastOnline": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "allowedMenus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "username",
+        "role"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "E-commerce product items.",
+      "type": "object",
+      "properties": {
+        "productname": {
+          "type": "string"
+        },
+        "productdescription": {
+          "type": "string"
+        },
+        "productcategory": {
+          "type": "string"
+        },
+        "productsubcat": {
+          "type": "string"
+        },
+        "productprice": {
+          "type": "number"
+        },
+        "productsellingprice": {
+          "type": "number"
+        },
+        "image": {
+          "type": "string"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isPublish": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productname",
+        "productprice",
+        "productsellingprice",
+        "isPublish"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase orders.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string"
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email"
+        },
+        "customerPhone": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "paymentConfirmed": {
+          "type": "boolean"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "customerEmail",
+        "status",
+        "totalAmount"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password"
+    ]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Product catalog"
+    },
+    "/ordersitems/{orderId}": {
+      "schema": "Order",
+      "description": "Customer orders"
+    }
+  }
+}
