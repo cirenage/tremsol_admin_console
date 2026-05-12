@@ -1,7 +1,8 @@
+
 "use client"
 import React from 'react';
 import { Layers } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function CategoriesPage() {
   return (
