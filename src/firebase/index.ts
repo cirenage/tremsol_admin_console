@@ -23,8 +23,7 @@ export function initializeFirebase() {
   return { app: _app, db: _db, auth: _auth, storage: _storage };
 }
 
-// These exports are for legacy compatibility with existing files
-// though initializeFirebase() should be preferred.
+// Ensure initialization happens safely
 const initialized = initializeFirebase();
 export const firebaseApp = initialized.app;
 export const db = initialized.db;
