@@ -9,7 +9,11 @@ import {
   TrendingUp, 
   AlertCircle, 
   PackageCheck, 
-  PackageX 
+  PackageX,
+  ArrowUpRight,
+  Plus,
+  ArrowRight,
+  Activity
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getDocuments } from '@/firebase/services';
@@ -19,6 +23,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 export default function DashboardPage() {
   const [stats, setStats] = useState({
@@ -71,89 +77,130 @@ export default function DashboardPage() {
   }, []);
 
   const statCards = [
-    { title: 'Total Users', value: stats.totalUsers, icon: Users, color: 'text-blue-600', bg: 'bg-blue-100' },
-    { title: 'Total Products', value: stats.totalProducts, icon: Package, color: 'text-purple-600', bg: 'bg-purple-100' },
-    { title: 'Total Orders', value: stats.totalOrders, icon: ShoppingCart, color: 'text-orange-600', bg: 'bg-orange-100' },
-    { title: 'Pending Orders', value: stats.pendingOrders, icon: AlertCircle, color: 'text-red-600', bg: 'bg-red-100' },
-    { title: 'Published', value: stats.publishedProducts, icon: PackageCheck, color: 'text-green-600', bg: 'bg-green-100' },
-    { title: 'Unpublished', value: stats.unpublishedProducts, icon: PackageX, color: 'text-slate-600', bg: 'bg-slate-100' },
+    { title: 'Customer Base', value: stats.totalUsers, icon: Users, trend: '+12%', color: 'text-primary', bg: 'bg-primary/5', border: 'border-primary/20' },
+    { title: 'Product Catalog', value: stats.totalProducts, icon: Package, trend: '+5%', color: 'text-accent', bg: 'bg-accent/5', border: 'border-accent/20' },
+    { title: 'Gross Orders', value: stats.totalOrders, icon: ShoppingCart, trend: '+8%', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200' },
+    { title: 'Pending Tasks', value: stats.pendingOrders, icon: AlertCircle, trend: 'Action Required', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200' },
+    { title: 'Active Items', value: stats.publishedProducts, icon: PackageCheck, trend: '85% active', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-200' },
+    { title: 'Draft Items', value: stats.unpublishedProducts, icon: PackageX, trend: 'Inventory', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
   ];
 
   if (loading) {
     return (
-      <div className="space-y-8">
+      <div className="space-y-8 animate-pulse p-4 md:p-0">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-xl" />)}
+          {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-2xl" />)}
         </div>
-        <Skeleton className="h-[400px] w-full rounded-xl" />
+        <Skeleton className="h-[500px] w-full rounded-2xl" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Dashboard Overview</h1>
-        <p className="text-muted-foreground">Monitor your commerce ecosystem at a glance.</p>
+    <div className="space-y-8 pb-12">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-accent font-black tracking-widest text-[10px] uppercase">
+            <Activity className="h-3 w-3" />
+            Real-time Performance
+          </div>
+          <h1 className="text-4xl font-black tracking-tight text-primary">Commerce Hub</h1>
+          <p className="text-slate-500 font-medium">TREMSOL ecosystem metrics and administration portal.</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Button asChild variant="outline" className="rounded-xl h-11 border-primary/20 font-bold hover:bg-slate-50">
+            <Link href="/reports">View Analytics</Link>
+          </Button>
+          <Button asChild className="rounded-xl h-11 bg-accent hover:bg-accent/90 shadow-lg shadow-accent/20 font-bold">
+            <Link href="/products/new" className="gap-2">
+              <Plus className="h-4 w-4" />
+              New Product
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {statCards.map((stat, i) => (
-          <Card key={i} className="border-none shadow-sm transition-all hover:shadow-md ring-1 ring-slate-200 bg-white">
-            <CardContent className="p-6">
+          <Card key={i} className={cn("border-none shadow-sm transition-all hover:shadow-xl hover:-translate-y-1 ring-1 bg-white rounded-2xl overflow-hidden", stat.border)}>
+            <CardContent className="p-5">
               <div className="flex items-center justify-between">
-                <div className={`p-2.5 rounded-xl ${stat.bg} shadow-sm`}>
-                  <stat.icon className={`h-5 w-5 ${stat.color}`} />
+                <div className={cn("p-2.5 rounded-xl shadow-sm", stat.bg)}>
+                  <stat.icon className={cn("h-5 w-5", stat.color)} />
+                </div>
+                <div className="flex items-center text-[10px] font-black text-slate-400 uppercase tracking-tighter">
+                  {stat.trend} <ArrowUpRight className="h-3 w-3 ml-0.5" />
                 </div>
               </div>
-              <div className="mt-4">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{stat.title}</p>
-                <h3 className="text-2xl font-bold mt-1 text-slate-900">{stat.value}</h3>
+              <div className="mt-5">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">{stat.title}</p>
+                <h3 className="text-3xl font-black mt-1 text-primary">{stat.value.toLocaleString()}</h3>
               </div>
             </CardContent>
+            <div className={cn("h-1 w-full", stat.bg.replace('/5', ''))}></div>
           </Card>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border-none shadow-sm ring-1 ring-slate-200 bg-white overflow-hidden">
-          <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/30 pb-4">
-            <CardTitle className="text-lg font-bold text-slate-800">Recent Activity</CardTitle>
-            <Badge variant="secondary" className="bg-white border text-xs">Latest 5 Orders</Badge>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <Card className="lg:col-span-8 border-none shadow-xl ring-1 ring-slate-200 bg-white rounded-2xl overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/40 p-6">
+            <div className="space-y-1">
+              <CardTitle className="text-xl font-black text-primary">Live Transactions</CardTitle>
+              <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">Latest system activity</p>
+            </div>
+            <Button variant="ghost" size="sm" asChild className="rounded-xl hover:bg-primary/5 hover:text-primary font-bold">
+              <Link href="/orders" className="gap-2">
+                Full Log <ArrowRight className="h-3 w-3" />
+              </Link>
+            </Button>
           </CardHeader>
           <CardContent className="p-0">
             <Table>
-              <TableHeader className="bg-slate-50/50">
-                <TableRow>
-                  <TableHead className="font-semibold text-slate-600">Order ID</TableHead>
-                  <TableHead className="font-semibold text-slate-600">Customer</TableHead>
-                  <TableHead className="font-semibold text-slate-600 text-right">Amount</TableHead>
-                  <TableHead className="font-semibold text-slate-600">Status</TableHead>
-                  <TableHead className="font-semibold text-slate-600">Date</TableHead>
+              <TableHeader className="bg-slate-50/20">
+                <TableRow className="hover:bg-transparent border-slate-100">
+                  <TableHead className="font-black text-slate-400 uppercase text-[10px] tracking-widest pl-6">Identifier</TableHead>
+                  <TableHead className="font-black text-slate-400 uppercase text-[10px] tracking-widest">Account</TableHead>
+                  <TableHead className="font-black text-slate-400 uppercase text-[10px] tracking-widest text-right">Value</TableHead>
+                  <TableHead className="font-black text-slate-400 uppercase text-[10px] tracking-widest text-center">Lifecycle</TableHead>
+                  <TableHead className="font-black text-slate-400 uppercase text-[10px] tracking-widest pr-6">Timestamp</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {recentOrders.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
-                      No recent orders found.
+                    <TableCell colSpan={5} className="h-48 text-center">
+                      <div className="flex flex-col items-center gap-2 opacity-30">
+                        <ShoppingCart className="h-12 w-12" />
+                        <p className="text-sm font-bold uppercase tracking-widest">Awaiting transaction data...</p>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ) : (
                   recentOrders.map((order) => (
-                    <TableRow key={order.id} className="hover:bg-slate-50/30 transition-colors">
-                      <TableCell className="font-mono text-xs text-primary font-bold">#{order.id.slice(0, 8)}</TableCell>
-                      <TableCell className="font-medium text-slate-700">{order.customerName}</TableCell>
-                      <TableCell className="text-right font-bold text-slate-900">${order.totalAmount?.toLocaleString()}</TableCell>
-                      <TableCell>
+                    <TableRow key={order.id} className="hover:bg-slate-50/30 transition-colors border-slate-50">
+                      <TableCell className="pl-6 py-4">
+                        <span className="font-mono text-xs text-accent font-black bg-accent/5 px-2 py-1 rounded-md">
+                          #{order.id.slice(0, 8).toUpperCase()}
+                        </span>
+                      </TableCell>
+                      <TableCell className="font-bold text-slate-700">{order.customerName}</TableCell>
+                      <TableCell className="text-right font-black text-primary">
+                        ${order.totalAmount?.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      </TableCell>
+                      <TableCell className="text-center">
                         <Badge 
-                          variant={order.status === 'delivered' ? 'default' : order.status === 'pending' ? 'destructive' : 'secondary'}
-                          className="capitalize px-2.5 py-0.5"
+                          className={cn(
+                            "capitalize px-3 py-1 font-black text-[10px] tracking-widest border-none shadow-sm",
+                            order.status === 'delivered' ? 'bg-green-100 text-green-700' : 
+                            order.status === 'pending' ? 'bg-red-100 text-red-700' : 
+                            'bg-primary/10 text-primary'
+                          )}
                         >
                           {order.status}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-muted-foreground text-xs">
+                      <TableCell className="pr-6 text-slate-400 font-bold text-[11px]">
                         {order.createdAt ? format(order.createdAt.toDate(), 'MMM d, yyyy') : 'N/A'}
                       </TableCell>
                     </TableRow>
@@ -164,46 +211,71 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <div className="space-y-6">
-          <Card className="border-none shadow-sm ring-1 ring-slate-200 bg-white">
-            <CardHeader className="border-b bg-slate-50/30">
-              <CardTitle className="text-lg font-bold text-slate-800">Quick Tools</CardTitle>
+        <div className="lg:col-span-4 space-y-6">
+          <Card className="border-none shadow-xl ring-1 ring-slate-200 bg-white rounded-2xl overflow-hidden">
+            <CardHeader className="border-b bg-slate-50/40 p-6">
+              <CardTitle className="text-xl font-black text-primary">Expedited Tools</CardTitle>
             </CardHeader>
-            <CardContent className="p-4 space-y-1">
-              <Link href="/products/new" className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-all text-left group">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-50 rounded-lg group-hover:bg-blue-100 transition-colors">
-                    <Package className="h-4 w-4 text-blue-600" />
+            <CardContent className="p-4 space-y-2">
+              <Link href="/products/new" className="flex items-center justify-between p-4 rounded-2xl hover:bg-slate-50 transition-all group border border-transparent hover:border-slate-100">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 bg-primary/5 rounded-2xl group-hover:bg-primary transition-colors">
+                    <Package className="h-5 w-5 text-primary group-hover:text-white" />
                   </div>
-                  <span className="text-sm font-semibold text-slate-700">Add New Product</span>
+                  <div>
+                    <span className="text-sm font-black text-slate-900 block">Catalog Entry</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Add new asset</span>
+                  </div>
+                </div>
+                <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-accent transition-all group-hover:translate-x-1" />
+              </Link>
+              
+              <Link href="/orders" className="flex items-center justify-between p-4 rounded-2xl hover:bg-slate-50 transition-all group border border-transparent hover:border-slate-100">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 bg-accent/5 rounded-2xl group-hover:bg-accent transition-colors">
+                    <ShoppingCart className="h-5 w-5 text-accent group-hover:text-white" />
+                  </div>
+                  <div>
+                    <span className="text-sm font-black text-slate-900 block">Order Queue</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Process sales</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-red-500 text-white font-black h-6 min-w-6 px-1.5 flex items-center justify-center rounded-lg">{stats.pendingOrders}</Badge>
+                  <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-accent transition-all group-hover:translate-x-1" />
                 </div>
               </Link>
-              <Link href="/orders" className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-all text-left group">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-orange-50 rounded-lg group-hover:bg-orange-100 transition-colors">
-                    <ShoppingCart className="h-4 w-4 text-orange-600" />
+
+              <Link href="/users" className="flex items-center justify-between p-4 rounded-2xl hover:bg-slate-50 transition-all group border border-transparent hover:border-slate-100">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 bg-slate-100 rounded-2xl group-hover:bg-primary transition-colors">
+                    <Users className="h-5 w-5 text-slate-600 group-hover:text-white" />
                   </div>
-                  <span className="text-sm font-semibold text-slate-700">Manage Orders</span>
+                  <div>
+                    <span className="text-sm font-black text-slate-900 block">Identity Access</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Manage users</span>
+                  </div>
                 </div>
-                <Badge variant="destructive" className="h-5 px-2">{stats.pendingOrders}</Badge>
+                <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-accent transition-all group-hover:translate-x-1" />
               </Link>
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-sm ring-1 ring-slate-200 bg-primary text-white overflow-hidden relative group cursor-pointer">
-            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
-              <TrendingUp size={140} />
+          <div className="p-8 rounded-2xl bg-gradient-to-br from-primary to-[#10428e] text-white shadow-2xl relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-6 opacity-10 scale-150 rotate-12 transition-transform group-hover:scale-125 duration-700">
+              <TrendingUp size={160} />
             </div>
-            <CardHeader>
-              <CardTitle className="text-lg font-bold text-white/90">Market Trends</CardTitle>
-            </CardHeader>
-            <CardContent className="pb-8">
-              <p className="text-white/70 text-sm leading-relaxed">Your business analytics are trending upwards. Check full reports for growth metrics.</p>
-              <Link href="/reports" className="mt-6 inline-block px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-bold transition-all border border-white/20">
-                View Reports
-              </Link>
-            </CardContent>
-          </Card>
+            <div className="relative z-10 space-y-6">
+              <div className="space-y-2">
+                <Badge className="bg-accent text-white font-black tracking-widest uppercase text-[9px] mb-2 border-none">Performance Insight</Badge>
+                <h3 className="text-2xl font-black leading-tight">TREMSOL Ecosystem Growth</h3>
+                <p className="text-white/70 text-sm font-medium leading-relaxed">System metrics are currently trending upwards with a 12% increase in user retention this month.</p>
+              </div>
+              <Button asChild className="w-full bg-white text-primary hover:bg-slate-100 rounded-xl font-black shadow-xl shadow-black/20">
+                <Link href="/reports">Analyze Deep Data</Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

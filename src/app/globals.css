@@ -4,34 +4,34 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
+    --background: 210 40% 98.4%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 239 60% 29%;
+    --primary: 217 85% 21%;
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222 47% 11%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 196 92% 58%;
-    --accent-foreground: 222 47% 11%;
+    --accent: 16 100% 56%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 239 60% 29%;
+    --ring: 217 85% 21%;
     --radius: 0.75rem;
-    --sidebar-background: 222 47% 11%;
+    --sidebar-background: 217 85% 21%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 239 60% 29%;
+    --sidebar-primary: 16 100% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent: 217 80% 25%;
     --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 224.3 76.3% 48%;
+    --sidebar-border: 217 70% 25%;
+    --sidebar-ring: 16 100% 56%;
   }
 
   .dark {
@@ -62,7 +62,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body selection:bg-accent/20 selection:text-accent;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline;

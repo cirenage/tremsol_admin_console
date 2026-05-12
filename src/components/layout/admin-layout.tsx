@@ -24,13 +24,18 @@ export function AdminLayout({
 
   if (loading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center p-8 gap-4 bg-slate-50">
-        <Skeleton className="h-full w-64 rounded-xl" />
+      <div className="flex h-screen w-full items-center justify-center p-4 md:p-8 gap-4 bg-slate-50">
+        <Skeleton className="hidden md:block h-full w-64 rounded-2xl" />
         <div className="flex-1 h-full flex flex-col gap-4">
-          <Skeleton className="h-16 w-full rounded-xl" />
-          <div className="p-8 space-y-4">
-            <Skeleton className="h-40 w-full rounded-xl" />
-            <Skeleton className="h-96 w-full rounded-xl" />
+          <Skeleton className="h-16 w-full rounded-2xl" />
+          <div className="p-4 md:p-8 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Skeleton className="h-32 rounded-2xl" />
+              <Skeleton className="h-32 rounded-2xl" />
+              <Skeleton className="h-32 rounded-2xl" />
+              <Skeleton className="h-32 rounded-2xl" />
+            </div>
+            <Skeleton className="h-[400px] w-full rounded-2xl" />
           </div>
         </div>
       </div>
@@ -41,11 +46,11 @@ export function AdminLayout({
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-slate-50/30">
+      <div className="flex min-h-screen w-full bg-slate-50/50">
         <AdminSidebar />
-        <SidebarInset className="flex flex-col">
+        <SidebarInset className="flex flex-col min-w-0">
           <AdminTopbar />
-          <main className="flex-1 p-6 md:p-8 max-w-[1600px] mx-auto w-full">
+          <main className="flex-1 p-4 md:p-8 lg:p-10 max-w-[1600px] mx-auto w-full">
             {children}
           </main>
         </SidebarInset>
